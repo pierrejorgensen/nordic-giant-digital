@@ -453,7 +453,7 @@ main {
   margin-bottom: 1.5rem;
 }
 
-.band__columns {
+.content.band.band--three-col .band__columns {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--vertical-space-default);
