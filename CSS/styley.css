@@ -447,8 +447,6 @@ main {
 
 .content.band.band--three-col {
   max-width: var(--width-content-wide);
-  container-type: inline-size;
-  container-name: band-three-col;
 }
 
 .content.band.band--three-col>h2 {
@@ -462,19 +460,10 @@ main {
   column-gap: var(--grid-column-gap);
 }
 
-/* Wide viewport: three columns (container queries use fixed lengths; var() breaks matching). */
 @media (min-width: 48rem) {
   .content.band.band--three-col .band__columns {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: 0;
-  }
-}
-
-/* Stack when the band is too narrow for ~20rem columns (3×20rem + 2×gap). */
-@container band-three-col (max-width: 63.99rem) {
-  .content.band.band--three-col .band__columns {
-    grid-template-columns: 1fr;
-    row-gap: var(--vertical-space-default);
   }
 }
 
