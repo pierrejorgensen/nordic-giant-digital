@@ -35,6 +35,7 @@
   --width-content: 44rem;
   --width-content-wide: 66rem;
   --band-column-min: 20rem;
+  --band-three-col-gap: 5rem;
   --padding-inline: 2rem;
   --vertical-space-default: 3rem;
   --grid-columns: 2.5fr 3fr;
@@ -463,7 +464,22 @@ main {
 @media (min-width: 48rem) {
   .content.band.band--three-col .band__columns {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--band-three-col-gap);
     row-gap: 0;
+  }
+
+  .content.band.band--three-col .band__col:not(:first-child) {
+    position: relative;
+  }
+
+  .content.band.band--three-col .band__col:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--band-three-col-gap) / -2 - 0.5px);
+    width: 1px;
+    background-color: var(--color-brand-subtle);
   }
 }
 
