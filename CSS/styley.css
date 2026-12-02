@@ -477,6 +477,10 @@ main {
     width: 1px;
     background-color: var(--color-brand-subtle);
   }
+
+  .content.band.band-cream.band--three-col .band__col:not(:first-child)::before {
+    background-color: color-mix(in srgb, var(--color-brand-secondary) 35%, transparent);
+  }
 }
 
 .band__col {
@@ -820,21 +824,7 @@ th {
   font-weight: 300;
 }
 
-.team-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--vertical-space-default);
-}
-
-@media (min-width: 48rem) {
-  .team-grid {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 2rem;
-    row-gap: 0;
-  }
-}
-
-.team-grid img {
+.band__col.team-member img {
   width: 100%;
 }
 
