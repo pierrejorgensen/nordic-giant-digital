@@ -499,12 +499,22 @@ main {
 .band-mark {
   --logo-motion-duration: 2500ms;
   --logo-ease: cubic-bezier(0.9, 1, 0.9, 1);
-  --band-mark-step: 24.6px;
   display: block;
   height: 45px;
-  width: auto;
   margin: 0 auto 1.25rem;
   overflow: visible;
+}
+
+.band-mark--1 {
+  width: 51px;
+}
+
+.band-mark--3 {
+  width: 101px;
+}
+
+.band-mark--6 {
+  width: 175px;
 }
 
 .band-mark .logo-path {
@@ -521,27 +531,54 @@ main {
   animation: logo-rise var(--logo-motion-duration) var(--logo-ease) forwards;
 }
 
-.band-mark__tri {
-  transform: translateX(calc((var(--n) - 1) / 2 * var(--band-mark-step)));
-  animation: band-mark-spread var(--logo-motion-duration) var(--logo-ease) forwards;
+.band-mark__tri:nth-child(n + 2) {
+  transform: translateX(0);
+  animation-duration: var(--logo-motion-duration);
+  animation-timing-function: var(--logo-ease);
+  animation-fill-mode: forwards;
 }
 
-@keyframes band-mark-spread {
-  0%,
-  58% {
-    transform: translateX(calc((var(--n) - 1) / 2 * var(--band-mark-step)));
-  }
+.band-mark__tri:nth-child(2) { animation-name: band-mark-spread-1; }
+.band-mark__tri:nth-child(3) { animation-name: band-mark-spread-2; }
+.band-mark__tri:nth-child(4) { animation-name: band-mark-spread-3; }
+.band-mark__tri:nth-child(5) { animation-name: band-mark-spread-4; }
+.band-mark__tri:nth-child(6) { animation-name: band-mark-spread-5; }
 
-  100% {
-    transform: translateX(calc(var(--i) * var(--band-mark-step)));
-  }
+@keyframes band-mark-spread-1 {
+  0%, 58% { transform: translateX(0); }
+  100% { transform: translateX(24.6px); }
+}
+
+@keyframes band-mark-spread-2 {
+  0%, 58% { transform: translateX(0); }
+  100% { transform: translateX(49.2px); }
+}
+
+@keyframes band-mark-spread-3 {
+  0%, 58% { transform: translateX(0); }
+  100% { transform: translateX(73.8px); }
+}
+
+@keyframes band-mark-spread-4 {
+  0%, 58% { transform: translateX(0); }
+  100% { transform: translateX(98.4px); }
+}
+
+@keyframes band-mark-spread-5 {
+  0%, 58% { transform: translateX(0); }
+  100% { transform: translateX(123px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .band-mark__tri {
-    transform: translateX(calc(var(--i) * var(--band-mark-step)));
+  .band-mark__tri:nth-child(n + 2) {
     animation: none;
   }
+
+  .band-mark__tri:nth-child(2) { transform: translateX(24.6px); }
+  .band-mark__tri:nth-child(3) { transform: translateX(49.2px); }
+  .band-mark__tri:nth-child(4) { transform: translateX(73.8px); }
+  .band-mark__tri:nth-child(5) { transform: translateX(98.4px); }
+  .band-mark__tri:nth-child(6) { transform: translateX(123px); }
 
   .band-mark .logo-path {
     opacity: 1;
