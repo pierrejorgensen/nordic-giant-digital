@@ -499,10 +499,11 @@ main {
 .band-mark {
   --logo-motion-duration: 2500ms;
   --logo-ease: cubic-bezier(0.9, 1, 0.9, 1);
+  --band-mark-step: 24.6px;
   display: block;
-  height: 3.25rem;
+  height: 45px;
   width: auto;
-  margin: 0 0 1.25rem;
+  margin: 0 auto 1.25rem;
   overflow: visible;
 }
 
@@ -520,24 +521,25 @@ main {
   animation: logo-rise var(--logo-motion-duration) var(--logo-ease) forwards;
 }
 
-.band-mark .mountain {
-  transform-box: fill-box;
+.band-mark__tri {
+  transform: translateX(calc((var(--n) - 1) / 2 * var(--band-mark-step)));
+  animation: band-mark-spread var(--logo-motion-duration) var(--logo-ease) forwards;
 }
 
-.band-mark .mountain-left {
-  transform: translateX(12.3px);
-  animation: logo-separate-left var(--logo-motion-duration) var(--logo-ease) forwards;
-}
+@keyframes band-mark-spread {
+  0%,
+  58% {
+    transform: translateX(calc((var(--n) - 1) / 2 * var(--band-mark-step)));
+  }
 
-.band-mark .mountain-right {
-  transform: translateX(-12.3px);
-  animation: logo-separate-right var(--logo-motion-duration) var(--logo-ease) forwards;
+  100% {
+    transform: translateX(calc(var(--i) * var(--band-mark-step)));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .band-mark .mountain-left,
-  .band-mark .mountain-right {
-    transform: none;
+  .band-mark__tri {
+    transform: translateX(calc(var(--i) * var(--band-mark-step)));
     animation: none;
   }
 
