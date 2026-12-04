@@ -496,6 +496,58 @@ main {
   padding-left: 1.25rem;
 }
 
+.band-mark {
+  --logo-motion-duration: 2500ms;
+  --logo-ease: cubic-bezier(0.9, 1, 0.9, 1);
+  display: block;
+  height: 3.25rem;
+  width: auto;
+  margin: 0 0 1.25rem;
+  overflow: visible;
+}
+
+.band-mark .logo-path {
+  fill: none;
+  stroke: var(--color-text-reversed);
+  stroke-width: 1.5;
+  stroke-miterlimit: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transform: scaleY(0);
+  opacity: 0;
+  animation: logo-rise var(--logo-motion-duration) var(--logo-ease) forwards;
+}
+
+.band-mark .mountain {
+  transform-box: fill-box;
+}
+
+.band-mark .mountain-left {
+  transform: translateX(12.3px);
+  animation: logo-separate-left var(--logo-motion-duration) var(--logo-ease) forwards;
+}
+
+.band-mark .mountain-right {
+  transform: translateX(-12.3px);
+  animation: logo-separate-right var(--logo-motion-duration) var(--logo-ease) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band-mark .mountain-left,
+  .band-mark .mountain-right {
+    transform: none;
+    animation: none;
+  }
+
+  .band-mark .logo-path {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
 @media (min-width: 48rem) {
   .content.band:not(.band--three-col) {
     display: grid;
