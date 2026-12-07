@@ -545,6 +545,12 @@ main {
 .band-mark__tri:nth-child(5) { animation-name: band-mark-spread-4; }
 .band-mark__tri:nth-child(6) { animation-name: band-mark-spread-5; }
 
+/* Set by Assets/band-marks.js until the mark scrolls into view. */
+.band-mark--waiting .logo-path,
+.band-mark--waiting .band-mark__tri {
+  animation-play-state: paused;
+}
+
 @keyframes band-mark-spread-1 {
   0%, 58% { transform: translateX(0); }
   100% { transform: translateX(24.6px); }
