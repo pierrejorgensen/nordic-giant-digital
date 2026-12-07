@@ -444,6 +444,7 @@ main {
 
 .content.band.band--three-col {
   max-width: var(--width-content-wide);
+  padding-top: 3rem;
 }
 
 .content.band.band--three-col>h2 {
