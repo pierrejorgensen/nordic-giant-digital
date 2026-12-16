@@ -1066,6 +1066,86 @@ th {
   color: var(--color-brand-secondary);
 }
 
+.article-dek {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--color-brand-primary);
+}
+
+.article h2 {
+  margin-top: 2rem;
+}
+
+/* Tables that stack into one card per row on narrow screens. */
+.stack-table {
+  margin: 1rem 0 2rem 0;
+}
+
+.stack-table th,
+.stack-table td {
+  width: auto;
+  padding: .75rem var(--grid-column-gap) .75rem 0;
+  border-top: 1px solid var(--color-brand-subtle);
+}
+
+.stack-table th:last-child,
+.stack-table td:last-child {
+  padding-right: 0;
+}
+
+.stack-table thead th {
+  padding-top: 0;
+  border-top: 0;
+  color: var(--color-brand-primary);
+}
+
+.stack-table tbody th {
+  width: 22%;
+}
+
+.stack-table--pairs tbody th {
+  width: 38%;
+}
+
+@media (max-width: 48rem) {
+  .stack-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .stack-table tr {
+    display: grid;
+    gap: .5rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--color-brand-subtle);
+  }
+
+  .stack-table th,
+  .stack-table td,
+  .stack-table tbody th {
+    display: block;
+    width: auto;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .stack-table tbody th {
+    font-size: 1.15rem;
+  }
+
+  .stack-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: .15rem;
+    color: var(--color-brand-secondary);
+    font-size: .9rem;
+    font-weight: 600;
+  }
+}
+
 .article-index h2 {
   margin-top: 2rem;
   font-weight: 300;
