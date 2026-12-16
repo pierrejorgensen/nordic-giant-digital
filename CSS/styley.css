@@ -781,6 +781,47 @@ main>section {
   opacity: 1;
 }
 
+/* Pull quote: a full-bleed band inside an article, in the customer-quote type. */
+.pullquote {
+  position: relative;
+  isolation: isolate;
+  margin: var(--vertical-space-default) 0;
+  padding-block: 4rem;
+  color: var(--color-brand-primary);
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.pullquote::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+}
+
+.pullquote.band-cream::before {
+  background-color: var(--color-brand-subtle);
+}
+
+.pullquote p {
+  margin: 0;
+  padding: 0;
+  line-height: inherit;
+}
+
+@media screen and (max-width: 460px) {
+  .pullquote {
+    padding-block: 3rem;
+  }
+}
+
 .customer-quotes-section.is-quotes-fading .customer-quotes,
 .customer-quotes-section.is-quotes-hidden .customer-quotes {
   opacity: 0;
